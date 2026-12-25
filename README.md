@@ -9,7 +9,7 @@ Xây dựng bằng **Python + PyQt6 + Win32 API**, đi kèm bảng điều khi�
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![UI](https://img.shields.io/badge/GUI-PyQt6-41CD52?style=flat-square&logo=qt&logoColor=white)
-![Version](https://img.shields.io/badge/Release-v2.0.0-0D9488?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.1-0D9488?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Single--Instance-Win32%20HotKey-1E293B?style=flat-square)
 
 [Tải bản .exe (Releases)](https://github.com/ThuysMao/privacy-screen-for-gaming/releases) · [Tính năng](#-tính-năng-nổi-bật) · [Cài đặt & Chạy](#-cài-đặt--chạy) · [Phím tắt](#-phím-tắt-toàn-cầu-mặc-định) · [Đóng gói .exe](#-đóng-gói-thành-file-exe)
@@ -128,11 +128,14 @@ File thực thi độc lập sẽ nằm tại `dist\PrivacyShield.exe` (~35 MB, 
 
 | Tình huống | Preset / Thiết lập khuyến nghị |
 | --- | --- |
-| Camera treo cao phía sau | **Che nửa trên** (`vertical_grad` `88% → 22%`), tông `#030406` hoặc `#55575c`. |
-| Camera góc xa / soi xiên | **Chống camera mạnh** (`edge_to_center` `40% → 86%` + *Vân moiré chéo* `spacing 4–6px` + *Vignette* `45–55%`). |
-| Chỉ muốn nhìn 1 dòng chat / đoạn văn | Bật **Spotlight** hình *Khe ngang đọc sách* + độ đậm nền `75–85%`. |
-| Màn hình quá rực ở văn phòng sáng | Chọn tông **Xám giảm tương phản** (`#55575c`), độ đậm `55–65%`, *Vân moiré chéo* hoặc *Hạt nhiễu tĩnh*. |
+| **Gợi ý tối ưu cho camera xa** | Bấm nút **Áp dụng gợi ý** trong tab *Lớp phủ & Màn hình* (**Đen tuyền `#000000`**, độ đậm **75%–88%** (mặc định **82%**) + **Vignette 50%–65%** (mặc định **58%**)), kết hợp **hạ độ sáng vật lý màn hình (10–25%)** và bật **Dark Mode**. |
+| Camera treo cao phía sau | **Che nửa trên** (`vertical_grad` `88% → 22%`), tông `#000000` hoặc `#030406`. |
+| Camera góc xa / soi xiên | **Chống camera mạnh** (`edge_to_center` `40% → 86%` + *Vân moiré chéo* `spacing 4–6px` + *Vignette* `50–65%`). |
+| Chỉ muốn nhìn 1 dòng chat / đoạn văn | Bật **Spotlight** hình *Khe ngang đọc sách* + độ đậm nền `78–88%`. |
+| Màn hình chói trong phòng sáng | Tông **Xám giảm tương phản** (`#55575c`) giúp dịu mắt (lưu ý: ít che bố cục hơn `#000000` đậm `75%–88%`). |
 | Chỉ muốn che 1 ứng dụng / góc màn hình | Chế độ **Chỉ che vùng tùy chỉnh** → dùng *Lấy nhanh khung hình theo cửa sổ đang mở* rồi khóa chuột. |
+
+> **Lưu ý thực tế:** Lớp phủ phần mềm chỉ giảm độ tương phản/ánh sáng hiển thị, **không** chặn được góc nhìn quang học như **miếng dán chống nhìn trộm vật lý (privacy filter)**. Hãy tự chụp/quay thử bằng camera điện thoại từ đúng vị trí camera thật để kiểm chứng mức độ hiển thị.
 
 ---
 
@@ -181,6 +184,10 @@ privacy-screen-for-gaming/
 ---
 
 ## 📝 Changelog
+
+### v2.0.1
+- Thêm nút **`Áp dụng gợi ý`** trong tab *Lớp phủ & Màn hình* (`RECOMMENDED_STEALTH`: Đen tuyền `#000000`, độ đậm `82%` trong khoảng `75%–88%`, Vignette `58%` trong khoảng `50%–65%`, moiré đen mảnh).
+- Cập nhật nội dung gợi ý và bảng hướng dẫn trong `README.md` thực tế hơn (ưu tiên hạ độ sáng vật lý + Dark Mode + nêu rõ giới hạn phần mềm so với miếng dán chống nhìn trộm vật lý).
 
 ### v2.0.0
 - Viết lại toàn bộ bằng **PyQt6** với bảng điều khiển 4 tab riêng biệt, **Live Preview** tương tác và **Single-Instance**.
