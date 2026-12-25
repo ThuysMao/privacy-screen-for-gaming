@@ -1,16 +1,16 @@
 @echo off
-echo Cai PyInstaller va pynput...
-pip install pyinstaller pynput
+chcp 65001 >nul
+echo [1/3] Cai dat thu vien can thiet (PyQt6, PyInstaller)...
+python -m pip install -r requirements.txt
 
 echo.
-echo Dang dong goi...
-pyinstaller ^
-  --onefile ^
-  --noconsole ^
-  --name DarkOverlay ^
-  --icon NONE ^
-  main_windows.py
+echo [2/3] Dang dong goi PrivacyShield.exe...
+python -m PyInstaller --noconfirm --clean PrivacyShield.spec
 
 echo.
-echo Xong! File exe nam trong thu muc: dist\DarkOverlay.exe
+if exist dist\PrivacyShield.exe (
+    echo [3/3] Xong! File ung dung nam tai: dist\PrivacyShield.exe
+) else (
+    echo [!] Dong goi that bai. Vui long kiem tra log o tren.
+)
 pause
