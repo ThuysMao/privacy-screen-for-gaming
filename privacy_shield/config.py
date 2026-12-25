@@ -385,6 +385,21 @@ PRESETS: dict[str, dict[str, Any]] = {
 }
 
 
+RECOMMENDED_STEALTH: dict[str, Any] = {
+    "overlay_mode": "fullscreen",
+    "opacity_mode": "solid",
+    "opacity": 0.82,  # trong khoảng khuyến nghị 75%–88%
+    "opacity_end": 0.88,
+    "opacity_curve": 1.0,
+    "gradient_invert": False,
+    "tint_color": "#000000",  # Đen tuyền
+    "vignette_strength": 0.58,  # trong khoảng khuyến nghị 50%–65%
+    "pattern_type": "diagonal_moire",
+    "pattern_opacity": 0.28,
+    "pattern_spacing": 4,
+    "pattern_color": "#000000",
+}
+
 TINT_SWATCHES: list[tuple[str, str]] = [
     ("Đen tuyền", "#000000"),
     ("Xám than", "#14161c"),
