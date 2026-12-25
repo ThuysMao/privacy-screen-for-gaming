@@ -46,6 +46,7 @@ from .config import (
     OPACITY_MODES,
     PRESETS,
     QUICK_OPACITY_LEVELS,
+    RECOMMENDED_STEALTH,
     TINT_SWATCHES,
     AppConfig,
     RegionConfig,
@@ -602,13 +603,23 @@ class MainWindow(QMainWindow):
         banner.setObjectName("InfoBanner")
         bl = QHBoxLayout(banner)
         bl.setContentsMargins(12, 10, 12, 10)
+        bl.setSpacing(12)
         tip = QLabel(
-            "💡 Mẹo chống camera soi từ xa: Dùng tông Xám giảm tương phản (#55575c) hoặc Đen tuyền kèm "
-            "họa tiết Vân moiré chéo + Vignette góc 45–60%. Mắt ngồi sát vẫn đọc rõ trong khi camera góc xa bị nhiễu và tối hẳn."
+            "💡 Gợi ý thực tế: Hạ độ sáng vật lý màn hình (10–25%), bật Dark Mode và dùng "
+            "tông Đen tuyền (#000000) độ đậm 75%–88% (gợi ý 82%) + Vignette 50%–65% (gợi ý 58%) "
+            "thay vì #55575c 65%. Lớp phủ chỉ giảm độ lộ — muốn chắn góc xiên chắc chắn nên kết hợp miếng dán vật lý."
         )
         tip.setWordWrap(True)
         tip.setStyleSheet("color: #bae6fd; font-size: 12px;")
-        bl.addWidget(tip)
+        bl.addWidget(tip, 1)
+
+        btn_apply_tip = QPushButton("Áp dụng gợi ý")
+        btn_apply_tip.setObjectName("PrimaryBtn")
+        btn_apply_tip.setToolTip(
+            "Áp dụng nhanh: Đen tuyền #000000 • Độ đậm 82% (75–88%) • Vignette 58% (50–65%) • Moiré đen mảnh"
+        )
+        btn_apply_tip.clicked.connect(self.apply_recommended_stealth)
+        bl.addWidget(btn_apply_tip)
         layout.addWidget(banner)
 
         layout.addStretch()
@@ -1147,6 +1158,21 @@ class MainWindow(QMainWindow):
         self._schedule_save()
         self._refresh_status_ui()
         self._tray.notify(__app_name__, f"Đã áp dụng preset: {info['label']}", 1800)
+
+    def apply_recommended_stealth(self) -> None:
+        """Áp dụng cấu hình gợi ý: Đen tuyền #000000 (82%) + Vignette 58% + moiré đen mảnh."""
+        for field_name, val in RECOMMENDED_STEALTH.items():
+            setattr(self._config, field_name, val)
+        self._load_config_into_ui()
+        self._overlay.sync(self._config)
+        save_config(self._config)
+        self._refresh_status_ui()
+        self._show_osd("Đã áp dụng gợi ý: #000000 • 82% • Vignette 58%")
+        self._tray.notify(
+            __app_name__,
+            "Đã áp dụng gợi ý: Đen tuyền #000000 • 82% • Vignette 58%",
+            2000,
+        )
 
     def _set_mini_bar_visible(self, visible: bool) -> None:
         self._config.show_mini_bar = visible
